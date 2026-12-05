@@ -1,0 +1,25 @@
+<nav class="navbar sticky-top ms-navbar">
+  <div class="container">
+    <a class="navbar-brand d-flex align-items-center gap-2" routerLink="/">
+      <span class="ms-logo">M</span>
+      <span class="fw-bold">MeubleShop</span>
+    </a>
+
+    <ul class="navbar-nav flex-row me-auto ms-3 gap-1">
+      <li class="nav-item">
+        <a class="nav-link" routerLink="/" routerLinkActive="active"
+           [routerLinkActiveOptions]="{ exact: true }">Accueil</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" routerLink="/meubles" routerLinkActive="active">Catalogue</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" routerLink="/newMeuble" routerLinkActive="active">Ajouter</a>
+      </li>
+    </ul>
+
+    <button class="btn btn-outline-secondary btn-sm rounded-pill px-3" (click)="themeService.basculer()">
+      {{ themeService.estSombre() ? 'Mode clair' : 'Mode sombre' }}
+    </button>
+  </div>
+</nav>

@@ -1,0 +1,89 @@
+<div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-4">
+  <h2 class="section-title text-start mb-0">Catalogue</h2>
+  <a class="btn btn-primary rounded-pill px-4" routerLink="/newMeuble">+ Ajouter un meuble</a>
+</div>
+
+<div class="filtres card border-0 p-3 mb-4">
+  <div class="d-flex flex-wrap gap-2 mb-3">
+    <button type="button" class="chip"
+            *ngFor="let c of categories"
+            [class.active]="categorieActive === c.cle"
+            (click)="choisirCategorie(c.cle)">{{ c.titre }}</button>
+  </div>
+
+  <div class="row g-2 align-items-center">
+    <div class="col-md">
+      <input type="text" class="form-control" placeholder="Rechercher un meuble (ex. can)"
+             [(ngModel)]="recherche" (keyup.enter)="charger()">
+    </div>
+    <div class="col-md-auto">
+      <button type="button" class="btn btn-primary" (click)="charger()">Rechercher</button>
+    </div>
+    <div class="col-md-auto">
+      <div class="form-check form-switch mb-0">
+        <input class="form-check-input" type="checkbox" id="soloDispo"
+               [ngModel]="seulementDisponibles" (ngModelChange)="onDisponibleChange($event)">
+        <label class="form-check-label" for="soloDispo">Disponibles seulement</label>
+      </div>
+    </div>
+  </div>
+</div>
+
+<ng-container *ngIf="meubles$ | async as etat">
+  <ng-container [ngSwitch]="etat.dataState">
+
+    <div *ngSwitchCase="DataStateEnum.LOADING" class="text-center py-5">
+      <div class="spinner-border" role="status"></div>
+      <p class="mt-3 text-body-secondary">Chargement des meubles…</p>
+    </div>
+
+    <div *ngSwitchCase="DataStateEnum.ERROR" class="alert alert-danger d-flex justify-content-between align-items-center">
+      <span>{{ etat.errorMessage }}</span>
+      <button type="button" class="btn btn-outline-danger btn-sm" (click)="charger()">Réessayer</button>
+    </div>
+
+    <ng-container *ngSwitchCase="DataStateEnum.LOADED">
+      <p class="text-body-secondary mb-3">{{ etat.data?.length }} meuble(s) trouvé(s)</p>
+
+      <div *ngIf="etat.data?.length === 0" class="text-center py-5 text-body-secondary">
+        Aucun meuble ne correspond à votre recherche.
+      </div>
+
+      <div class="row g-4">
+        <div class="col-sm-6 col-lg-4" *ngFor="let m of etat.data">
+          <div class="card meuble-card h-100" [class.indisponible]="!m.disponible">
+
+            <div class="meuble-img-wrap position-relative">
+              <img *ngIf="m.image" class="meuble-img" [src]="imageUrl(m)" [alt]="m.nom"
+                   (error)="onImageError($event)">
+              <span class="badge badge-cat position-absolute top-0 start-0 m-2 text-capitalize">{{ m.categorie }}</span>
+              <span *ngIf="!m.disponible" class="badge text-bg-secondary position-absolute top-0 end-0 m-2">Indisponible</span>
+            </div>
+
+            <div class="card-body d-flex flex-column">
+              <h5 class="card-title">{{ m.nom }}</h5>
+              <p class="card-text text-body-secondary small flex-grow-1">{{ m.description }}</p>
+
+              <div class="d-flex justify-content-between align-items-center mb-3">
+                <span class="prix">{{ m.prix | prix }}</span>
+                <span class="badge" [ngClass]="stockClass(m)">{{ m.stock | stockLabel:seuilStock }}</span>
+              </div>
+
+              <div class="form-check form-switch mb-3">
+                <input class="form-check-input" type="checkbox" [id]="'dispo-' + m.id"
+                       [checked]="m.disponible" (change)="basculerDispo(m)">
+                <label class="form-check-label small" [for]="'dispo-' + m.id">Disponible</label>
+              </div>
+
+              <div class="d-flex gap-2">
+                <a class="btn btn-outline-primary btn-sm flex-fill" [routerLink]="['/editMeuble', m.id]">Modifier</a>
+                <button type="button" class="btn btn-outline-danger btn-sm flex-fill" (click)="supprimer(m)">Supprimer</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </ng-container>
+
+  </ng-container>
+</ng-container>

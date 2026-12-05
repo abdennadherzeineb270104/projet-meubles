@@ -1,0 +1,55 @@
+.hero {
+  padding: 4rem 1rem;
+  border-radius: 24px;
+  background: linear-gradient(
+    135deg,
+    rgba(var(--ms-primary-rgb), 0.14),
+    rgba(var(--ms-accent-rgb), 0.1)
+  );
+}
+
+.hero-badge {
+  background: rgba(var(--ms-primary-rgb), 0.16);
+  color: var(--ms-primary);
+  font-weight: 600;
+  padding: 0.5rem 1rem;
+}
+
+.hero .lead {
+  max-width: 560px;
+}
+
+.cat-card {
+  border-radius: var(--ms-radius);
+  box-shadow: var(--ms-shadow);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.cat-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--ms-shadow-hover);
+}
+
+.cat-banner {
+  height: 130px;
+  display: grid;
+  place-items: center;
+  font-size: 4rem;
+  font-weight: 800;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.cat-salon { background: linear-gradient(135deg, #a9744f, #6f4529); }
+.cat-chambre { background: linear-gradient(135deg, #6b7f9e, #3f506b); }
+.cat-cuisine { background: linear-gradient(135deg, #7d9a6a, #4c6b3c); }
+
+.cat-link {
+  color: var(--ms-primary);
+  font-weight: 600;
+}
+
+.avantage {
+  border-radius: var(--ms-radius);
+  border: 1px solid var(--bs-border-color);
+  background: var(--bs-body-bg);
+}

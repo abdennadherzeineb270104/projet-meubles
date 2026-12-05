@@ -1,0 +1,42 @@
+<section class="hero text-center">
+  <span class="badge rounded-pill hero-badge mb-3">Nouvelle collection</span>
+  <h1 class="display-5 fw-bold mb-3">Des meubles qui transforment<br>votre maison en foyer</h1>
+  <p class="lead text-body-secondary mx-auto mb-4">
+    Découvrez notre sélection de meubles pour le salon, la chambre et la cuisine.
+  </p>
+  <div class="d-flex justify-content-center gap-2 flex-wrap">
+    <a class="btn btn-primary btn-lg rounded-pill px-4" routerLink="/meubles">Découvrir le catalogue</a>
+    <a class="btn btn-outline-primary btn-lg rounded-pill px-4" routerLink="/newMeuble">Ajouter un meuble</a>
+  </div>
+</section>
+
+<section class="mt-5 pt-4">
+  <h2 class="section-title text-center mb-4">Nos univers</h2>
+  <div class="row g-4">
+    <div class="col-md-4" *ngFor="let c of categories">
+      <a class="text-decoration-none" routerLink="/meubles" [queryParams]="{ categorie: c.cle }">
+        <div class="card cat-card h-100 border-0 overflow-hidden">
+          <div class="cat-banner" [ngClass]="'cat-' + c.cle">
+            <span>{{ c.titre.charAt(0) }}</span>
+          </div>
+          <div class="card-body">
+            <h5 class="card-title text-body">{{ c.titre }}</h5>
+            <p class="card-text text-body-secondary">{{ c.texte }}</p>
+            <span class="cat-link">Voir les meubles →</span>
+          </div>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="mt-5 pt-4">
+  <div class="row g-4 text-center">
+    <div class="col-md-4" *ngFor="let a of avantages">
+      <div class="avantage p-4 h-100">
+        <h6 class="fw-bold">{{ a.titre }}</h6>
+        <p class="mb-0 text-body-secondary small">{{ a.texte }}</p>
+      </div>
+    </div>
+  </div>
+</section>
